@@ -159,5 +159,7 @@ export default defineConfig({
     // causing the page to reload every ~30 seconds.
     // HMR is only useful for local development on localhost:5173.
     hmr: false,
+    // Set a trusted preview hostname in the local environment if needed.
+    allowedHosts: process.env.PREVIEW_HOST ? [process.env.PREVIEW_HOST] : [],
   },
 })
