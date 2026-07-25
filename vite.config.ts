@@ -224,6 +224,6 @@ export default defineConfig({
     // causing the page to reload every ~30 seconds.
     hmr: false,
     // Set a trusted preview hostname in the local environment if needed.
-    allowedHosts: true,  // TEMP,
+    allowedHosts: true, // TEMP,
   },
 })
