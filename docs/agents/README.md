@@ -55,3 +55,20 @@ Worker не получает автоматически право публик�
 
 Configure the SSH host and credentials outside the repository.
 
+## Dev-сервер проекта
+
+Рабочий Vite-сервер на worker также принадлежит пользователю `dsh`; root не
+запускает `bun dev` и не создаёт отдельный checkout или кэш. Канонический
+workspace — `/home/developer/workspace/justlovejazz`, сервер обслуживается в tmux
+сессии `jlz-vite` на порту `5173`:
+
+```bash
+sudo -u dsh -H tmux attach -t jlz-vite
+sudo -u dsh -H tmux new-session -d -s jlz-vite \
+  'cd /home/developer/workspace/justlovejazz && npm run dev -- --host 0.0.0.0'
+```
+
+Синхронизация исходников выполняется из опубликованного commit SHA; generated
+`prerender/` артефакты должны присутствовать в workspace до запуска Vite.
+Архивный root checkout, если он нужен для восстановления, не является рабочим
+источником и не должен обслуживать `preview.example.invalid`.
