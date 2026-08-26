@@ -50,3 +50,8 @@
 
 Worker не получает автоматически право публиковать, менять секреты,
 перестраивать инфраструктуру или расширять scope задачи.
+
+## Local worker
+
+Configure the SSH host and credentials outside the repository.
+
